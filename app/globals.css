@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 동화책 종이 팔레트 */
+  --paper: #fff7e9;
+  --cream: #ffeccc;
+  --ink: #4a3526;
+  --sky: #8ecae6;
+  --peach: #ffb4a2;
+  --mint: #a8e6a3;
+  --butter: #ffd97d;
+  --grape: #c8a2e0;
+  --gold: #f4b740;
+
+  --font-round: "Jua";
+  --font-hand: "Gaegu";
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-round), system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 217, 125, 0.35) 0, transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(142, 202, 230, 0.30) 0, transparent 36%),
+    radial-gradient(circle at 78% 88%, rgba(200, 162, 224, 0.28) 0, transparent 40%),
+    radial-gradient(circle at 18% 82%, rgba(168, 230, 163, 0.28) 0, transparent 38%);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+/* 큰 글자 — 1학년이 보기 좋게 */
+.glyph {
+  font-family: var(--font-round);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* 받침을 강조하는 밑줄(받침이 글자 아래 깔린다는 시각 은유) */
+.batchim-underline {
+  text-decoration: underline wavy var(--peach);
+  text-underline-offset: 0.12em;
+}
+
+/* 종이 카드 */
+.card-paper {
+  background: #fffdf7;
+  border: 3px solid rgba(74, 53, 38, 0.12);
+}
+
+/* 눌리는 버튼 느낌 (입체) */
+.btn-3d {
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+/* 스크롤 숨김 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
